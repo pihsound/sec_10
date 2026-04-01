@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>10단원 · 정보보호 관리와 표준 완전 교재 | INHYUK PI</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --p:#1a2540;--a:#2d5be3;--al:#e8eeff;
+  --r:#c0392b;--rl:#fdf0ef;
+  --g:#1a7a4a;--gl:#edf7f2;
+  --w:#b45309;--wl:#fffbeb;
+  --v:#6d28d9;--vl:#ede9fe;
+  --t:#0f766e;--tl:#ccfbf1;
+  --o:#c2410c;--ol:#fff7ed;
+  --bd:#dde3ec;--bg:#fff;--tx:#1c2331;--tm:#5a6478;
+  --g0:#f8f9fa;--g1:#f0f2f5;
+  --sans:"Noto Sans KR",sans-serif;--serif:"Noto Serif KR",serif;--mono:"JetBrains Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--sans);background:#e8eef8;color:var(--tx);font-size:14px;line-height:1.8;}
+.wrap{max-width:960px;margin:0 auto;padding:28px 14px 70px;}
+.hdr{background:linear-gradient(135deg,#050b1a 0%,#1a1a35 55%,#050b10 100%);border-radius:14px 14px 0 0;padding:30px 42px 26px;position:relative;overflow:hidden;}
+.hdr::before{content:"📋";position:absolute;right:28px;top:8px;font-size:120px;opacity:.06;}
+.mbr{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap;}
+.bdg{font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;}
+.bdg-ch{background:rgba(255,255,255,.13);color:rgba(255,255,255,.9);}
+.bdg-hot{background:#c0392b;color:white;}
+.bdg-ok{background:#b45309;color:white;}
+.ht{font-family:var(--serif);font-size:26px;font-weight:600;color:white;letter-spacing:-.02em;margin-bottom:3px;}
+.hs{color:rgba(255,255,255,.55);font-size:12px;}
+.hst{display:flex;gap:20px;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap;}
+.hn{font-size:16px;font-weight:700;color:#fcd34d;}
+.hl{font-size:9px;color:rgba(255,255,255,.5);margin-top:1px;}
+.tab-bar{display:flex;background:var(--p);padding:0 20px;gap:1px;flex-wrap:wrap;border-bottom:2px solid rgba(255,255,255,.08);}
+.tab-btn{padding:10px 11px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;border-bottom:3px solid transparent;transition:all .18s;white-space:nowrap;}
+.tab-btn:hover{color:rgba(255,255,255,.8);}
+.tab-btn.active{color:#fcd34d;border-bottom-color:#b45309;}
+.cc{background:var(--bg);border-radius:0 0 14px 14px;padding:34px 40px;border:1px solid var(--bd);border-top:none;}
+.tab-pane{display:none;}.tab-pane.active{display:block;}
+.sh{display:flex;align-items:center;gap:9px;margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--g1);margin-top:8px;}
+.sn2{width:28px;height:28px;background:var(--p);color:white;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;}
+.st{font-size:16px;font-weight:700;color:var(--p);}
+.slb{font-size:9.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.06em;text-transform:uppercase;}
+.le{background:var(--rl);color:var(--r);}
+.ld{background:var(--al);color:var(--a);}
+.lv{background:var(--vl);color:var(--v);}
+.lw{background:var(--wl);color:var(--w);}
+.lg{background:var(--gl);color:var(--g);}
+.lt{background:var(--tl);color:var(--t);}
+.lo{background:var(--ol);color:var(--o);}
+.sb{font-size:13.5px;line-height:2.0;color:var(--tx);}
+.sb p{margin-bottom:12px;}
+.sb strong{color:var(--p);}
+.dfb{background:var(--p);color:white;border-radius:11px;padding:14px 19px;margin-bottom:13px;}
+.dfl{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fcd34d;margin-bottom:5px;}
+.dfb p{font-size:13px;line-height:1.9;color:rgba(255,255,255,.9);}
+.dfb strong{color:#fcd34d;}
+.dfb code{font-family:var(--mono);font-size:11px;background:rgba(252,211,77,.15);color:#fcd34d;padding:1px 6px;border-radius:3px;}
+.tw{overflow-x:auto;margin:10px 0;border-radius:9px;border:1px solid var(--bd);}
+table{width:100%;border-collapse:collapse;font-size:12.5px;}
+thead tr{background:var(--p);color:white;}
+thead th{padding:9px 12px;text-align:left;font-weight:600;font-size:11px;}
+tbody tr{border-bottom:1px solid var(--g1);}
+tbody tr:last-child{border-bottom:none;}
+tbody tr:hover{background:#fffbeb;}
+tbody td{padding:8px 12px;color:var(--tx);vertical-align:top;line-height:1.65;}
+tbody td:first-child{font-weight:600;color:var(--p);}
+.tc-r{background:#fdf0ef!important;}
+.tc-g{background:#edf7f2!important;}
+.tc-b{background:#e8eeff!important;}
+.tc-v{background:#ede9fe!important;}
+.tc-w{background:#fffbeb!important;}
+.tc-o{background:#fff7ed!important;}
+/* PDCA 카드 */
+.pdca-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0;}
+.pdca{border-radius:10px;overflow:hidden;border:1px solid var(--bd);}
+.pdcah{padding:10px 14px;font-size:13px;font-weight:700;color:white;text-align:center;}
+.pdcab{padding:12px 14px;background:var(--bg);}
+.pdcar{font-size:12.5px;color:var(--tx);padding:4px 0;border-bottom:1px solid var(--g1);line-height:1.65;}
+.pdcar:last-child{border-bottom:none;}
+.pdcar strong{color:var(--p);}
+/* 위험분석 */
+.ra-list{display:flex;flex-direction:column;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--bd);margin:11px 0;}
+.ra{display:flex;gap:12px;padding:12px 15px;border-bottom:1px solid var(--g1);}
+.ra:last-child{border-bottom:none;}
+.ra:nth-child(even){background:var(--g0);}
+.ran{width:26px;height:26px;border-radius:50%;background:var(--w);color:white;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;margin-top:2px;}
+.rat{font-size:13.5px;font-weight:700;color:var(--p);margin-bottom:3px;}
+.rad{font-size:12.5px;color:var(--tm);line-height:1.75;}
+/* ALE 계산 */
+.ale-box{background:#f1f5f9;border-radius:10px;padding:15px 18px;margin:11px 0;font-family:var(--mono);}
+.ale-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e2e8f0;font-size:13px;}
+.ale-row:last-child{border-bottom:none;}
+.ale-k{font-weight:700;color:var(--p);min-width:80px;}
+.ale-eq{color:var(--tm);}
+.ale-v{color:var(--g);font-weight:700;}
+/* TCSEC 등급 */
+.grade-list{display:flex;flex-direction:column;gap:0;border-radius:10px;overflow:hidden;border:1px solid var(--bd);margin:11px 0;}
+.grade{display:flex;gap:12px;padding:11px 15px;border-bottom:1px solid var(--g1);align-items:flex-start;}
+.grade:last-child{border-bottom:none;}
+.gl{width:36px;height:28px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:white;flex-shrink:0;}
+.gt{font-size:13px;font-weight:700;color:var(--p);margin-bottom:3px;}
+.gd{font-size:12.5px;color:var(--tm);line-height:1.7;}
+.gd strong{color:var(--p);}
+/* EAL */
+.eal-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:11px 0;}
+.eal{border-radius:9px;padding:11px 13px;border:1px solid var(--bd);background:var(--g0);}
+.eal-num{font-family:var(--mono);font-size:12px;font-weight:700;color:var(--w);margin-bottom:5px;}
+.eal-name{font-size:12.5px;font-weight:700;color:var(--p);margin-bottom:4px;}
+.eal-desc{font-size:12px;color:var(--tm);line-height:1.65;}
+/* 함정 */
+.trap{border-radius:11px;margin:14px 0;overflow:hidden;}
+.th{display:flex;align-items:center;gap:8px;padding:10px 15px;background:var(--r);color:white;}
+.tht{font-size:12.5px;font-weight:700;}
+.tb{background:var(--rl);padding:13px 17px;border:1px solid #f5c6c2;border-top:none;border-radius:0 0 11px 11px;}
+.tb p{font-size:13px;color:#7a1c1c;line-height:1.85;margin-bottom:7px;}
+.tb p:last-child{margin-bottom:0;}
+.tq{background:white;border-left:3px solid var(--r);padding:8px 12px;border-radius:0 7px 7px 0;margin:8px 0;font-size:12.5px;color:var(--tx);line-height:1.7;}
+.vw{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--r);color:white;}
+.vr{display:inline-block;font-size:10px;font-weight:700;padding:1px 6px;border-radius:20px;background:var(--g);color:white;}
+.inf-g{background:var(--gl);border:1px solid #a3dbc0;border-radius:9px;padding:11px 15px;margin:11px 0;font-size:13px;color:#0d3321;line-height:1.8;}
+.inf-g strong{color:var(--p);}
+.inf-b{background:var(--al);border:1px solid #bae6fd;border-radius:9px;padding:11px 15px;margin:11px 0;font-size:13px;color:#0c4a6e;line-height:1.8;}
+.inf-b strong{color:var(--p);}
+.inf-w{background:var(--wl);border:1px solid #fde68a;border-radius:9px;padding:11px 15px;margin:11px 0;font-size:13px;color:#78350f;line-height:1.8;}
+.inf-w strong{color:var(--p);}
+/* 기출 */
+.ec{border:1px solid var(--bd);border-radius:11px;margin:10px 0;overflow:hidden;}
+.eh{display:flex;align-items:center;justify-content:space-between;padding:8px 14px;background:var(--g0);border-bottom:1px solid var(--bd);}
+.ey{font-size:11px;font-weight:700;color:var(--p);}
+.es{color:#e8b000;font-size:11px;letter-spacing:2px;}
+.eb{padding:13px 15px;}
+.eq{font-size:13px;font-weight:600;color:var(--tx);margin-bottom:10px;line-height:1.7;}
+.eo{display:flex;flex-direction:column;gap:4px;}
+.op{font-size:12.5px;padding:6px 10px;border-radius:6px;border:1px solid transparent;line-height:1.55;}
+.ow{background:#fdf0ef;border-color:#f5c6c2;color:#7a1c1c;text-decoration:line-through;opacity:.8;}
+.ow::before{content:"✗ ";}
+.or{background:var(--gl);border-color:#a3dbc0;color:#0d4a2a;font-weight:600;}
+.or::before{content:"✓ ";}
+.on{background:var(--g0);border-color:var(--bd);color:var(--tx);}
+.ex{margin-top:10px;padding:11px 13px;background:var(--g0);border-radius:7px;font-size:12.5px;color:var(--tm);line-height:1.85;border-left:3px solid var(--w);}
+/* 암기 */
+.mem{background:linear-gradient(135deg,#050b1a 0%,#1a1a35 100%);border-radius:13px;padding:20px 24px;color:white;margin:13px 0;position:relative;overflow:hidden;}
+.mem::before{content:"📋";position:absolute;right:12px;top:6px;font-size:48px;opacity:.08;}
+.mt{font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fcd34d;margin-bottom:11px;}
+.mi{display:flex;flex-direction:column;gap:8px;}
+.mr{display:flex;gap:9px;align-items:flex-start;}
+.mk{font-family:var(--mono);font-size:10px;font-weight:600;background:rgba(252,211,77,.18);color:#fcd34d;padding:2px 7px;border-radius:4px;white-space:nowrap;flex-shrink:0;}
+.mv{font-size:13px;color:rgba(255,255,255,.85);line-height:1.7;}
+.mv strong{color:#fcd34d;}
+.cl{list-style:none;margin:11px 0;display:flex;flex-direction:column;gap:4px;}
+.cl li{display:flex;align-items:flex-start;gap:7px;font-size:12.5px;padding:7px 12px;border-radius:7px;border:1px solid var(--bd);background:var(--bg);line-height:1.6;}
+.clw{background:#fdf0ef;border-color:#f5c6c2;}
+.clw::before{content:"⚠";color:var(--r)!important;font-size:11px;flex-shrink:0;margin-top:2px;}
+.clr{background:var(--gl);border-color:#a3dbc0;}
+.clr::before{content:"✓";color:var(--g)!important;font-size:11px;flex-shrink:0;margin-top:2px;}
+.dv{height:1px;background:var(--g1);margin:22px 0;}
+.ft{display:flex;justify-content:space-between;margin-top:26px;padding-top:12px;border-top:1px solid var(--bd);font-size:10px;color:var(--tm);}
+@media(max-width:640px){.cc,.hdr{padding:20px 14px;}.tab-bar{padding:0 8px;}.pdca-grid{grid-template-columns:1fr;}.eal-grid{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hdr">
+  <div class="mbr">
+    <span class="bdg bdg-ch">Chapter 10 · 정보보호 관리와 표준</span>
+    <span class="bdg bdg-hot">매년 대량 출제</span>
+    <span class="bdg bdg-ok">기출 12문제 수록</span>
+  </div>
+  <div class="ht">정보보호 관리와 표준 완전 교재</div>
+  <div class="hs">ISMS 위험관리·PDCA · ISO/IEC 27001(2013→2022) · ISMS-P(3영역 102개) · TCSEC·ITSEC·CC(EAL1~7)</div>
+  <div class="hst">
+    <div><div class="hn">ISMS·PDCA</div><div class="hl">Plan-Do-Check-Act</div></div>
+    <div><div class="hn">ALE = SLE×ARO</div><div class="hl">위험 정량 분석 핵심</div></div>
+    <div><div class="hn">ISMS-P 102개</div><div class="hl">3영역 전체 구조</div></div>
+    <div><div class="hn">CC EAL 7등급</div><div class="hl">EAL1~EAL7</div></div>
+  </div>
+</div>
+<div class="tab-bar">
+  <button class="tab-btn active" onclick="sw('isms')">🔒 ISMS·위험관리</button>
+  <button class="tab-btn" onclick="sw('iso27001')">📘 ISO/IEC 27001</button>
+  <button class="tab-btn" onclick="sw('ismsp')">🇰🇷 ISMS-P(국내)</button>
+  <button class="tab-btn" onclick="sw('tcsec')">🛡 TCSEC·ITSEC</button>
+  <button class="tab-btn" onclick="sw('cc')">🌐 CC(공통기준)</button>
+  <button class="tab-btn" onclick="sw('exam')">📝 기출 12선</button>
+</div>
+<div class="cc">
+
+<!-- ════ TAB1: ISMS·위험관리 ════ -->
+<div class="tab-pane active" id="tab-isms">
+<div class="sh"><div class="sn2">1</div><div class="st">정보보호 관리체계(ISMS) 개념</div><span class="slb lg">★★★</span></div>
+<div class="dfb">
+  <div class="dfl">ISMS 정의</div>
+  <p>ISMS(Information Security Management System)는 <strong>조직의 정보보호와 관련하여 정보시스템, 조직으로서 위험 관리와 동일한 개념</strong>. PDCA(Plan-Do-Check-Act) 사이클로 수행됨. 2001년 국내에 도입되어 기본 이자 공통 기준으로 사용.</p>
+</div>
+
+<div class="pdca-grid">
+  <div class="pdca">
+    <div class="pdcah" style="background:#2d5be3;">Plan (계획)</div>
+    <div class="pdcab">
+      <div class="pdcar"><strong>ISMS-P 대응:</strong> 관리체계 기반 마련</div>
+      <div class="pdcar">보안 정책, 목적, 프로세스 및 절차를 수립한다.</div>
+      <div class="pdcar">자산 식별, 위험 평가, 보호대책 선정</div>
+    </div>
+  </div>
+  <div class="pdca">
+    <div class="pdcah" style="background:#1a7a4a;">Do (실행)</div>
+    <div class="pdcab">
+      <div class="pdcar"><strong>ISMS-P 대응:</strong> 관리체계 운영</div>
+      <div class="pdcar">정책·통제·위험처리 프로세스를 구현하고 수행한다.</div>
+      <div class="pdcar">보호대책 구현, 보호대책 공유, 운영현황 관리</div>
+    </div>
+  </div>
+  <div class="pdca">
+    <div class="pdcah" style="background:#b45309;">Check (점검)</div>
+    <div class="pdcab">
+      <div class="pdcar"><strong>ISMS-P 대응:</strong> 관리체계 점검 및 개선</div>
+      <div class="pdcar">프로세스 수행을 모니터링하고 점검한다.</div>
+      <div class="pdcar">법적 요구사항 준수 검토, 관리체계 점검</div>
+    </div>
+  </div>
+  <div class="pdca">
+    <div class="pdcah" style="background:#6d28d9;">Act (개선)</div>
+    <div class="pdcab">
+      <div class="pdcar"><strong>ISMS-P 대응:</strong> 관리체계 점검 및 개선</div>
+      <div class="pdcar">프로세스 진행에 대한 개선 조치 수행.</div>
+      <div class="pdcar">관리체계 개선, 지속적인 피드백</div>
+    </div>
+  </div>
+</div>
+
+<div class="trap">
+  <div class="th"><span>⚠</span><span class="tht">함정 ★★★ — PDCA에 "Approve" 단계는 없음 (2020 경찰공무원)</span></div>
+  <div class="tb">
+    <div class="tq">"Act 단계에서 최고경영진의 승인(Approve)을 획득한다" → <span class="vw">✗ 오답</span></div>
+    <p>PDCA = <strong>Plan(계획)·Do(실행)·Check(점검)·Act(개선)</strong>. "Approve(승인)" 단계는 존재하지 않음. Act = 개선 조치.</p>
+  </div>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">2</div><div class="st">위험 관리 — 구성 요소·분석 방법론·처리</div><span class="slb le">★★★</span></div>
+
+<div class="tw"><table>
+  <thead><tr><th>위험 관리 핵심 요소</th><th>정의</th></tr></thead>
+  <tbody>
+    <tr><td><strong>자산 (Asset)</strong></td><td>조직에서 보호해야 할 가치가 있는 자원. (데이터·소프트웨어·서버·시설·인력·무형자산)</td></tr>
+    <tr class="tc-r"><td><strong>위협 (Threat)</strong></td><td>조직·개인·시스템의 자산을 손상시킬 수 있는 원하지 않는 사건이나 행위자. (≒ 가능성 초래할 수 있는 요소)</td></tr>
+    <tr class="tc-w"><td><strong>취약점 (Vulnerability)</strong></td><td>보안 통제의 약점(weakness) 또는 시스템의 취약한 부분. 위협이 이용될 수 있는 약점.</td></tr>
+    <tr class="tc-g"><td><strong>위험 (Risk)</strong></td><td>원하지 않는 사건이 발생하여 손실 또는 부정적인 영향을 미칠 가능성. <strong>위험 = 자산가치 × 위협 × 취약점</strong></td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">3</div><div class="st">위험 분석 방법론 4종</div><span class="slb le">★★★ 매년 출제</span></div>
+
+<div class="ra-list">
+  <div class="ra">
+    <div class="ran">1</div>
+    <div>
+      <div class="rat">기준선 접근법 (Baseline Approach)</div>
+      <div class="rad">모든 시스템에 표준화된 보호 대책 세트를 <strong>체크리스트 형태</strong>로 제공. 비용과 시간 절약이 가능하나, 과보호 또는 부족한 보호가 될 가능성 있음. 현재 적용된 보안 통제와 비교하여 부족한 부분을 식별.</div>
+    </div>
+  </div>
+  <div class="ra">
+    <div class="ran">2</div>
+    <div>
+      <div class="rat">비정형화된 접근법 (Informal Approach)</div>
+      <div class="rad"><strong>전문가의 지식과 경험을 활용</strong>하여 신속하게 위험 분석 수행. 비용 대비 효과가 우수하며 소규모 조직에 적합. 단, 주관적 판단에 의존하므로 일관성이 부족하거나 새로운 위험 영역을 간과할 가능성 있음.</div>
+    </div>
+  </div>
+  <div class="ra">
+    <div class="ran">3</div>
+    <div>
+      <div class="rat">상세 위험 분석 (Detailed Risk Analysis)</div>
+      <div class="rad"><strong>자산 분석·위협 분석·취약성 평가</strong>를 수행. 자산 및 보안 요구사항을 구체적으로 분석하여 가장 적절한 대책 수립 가능. 경영상 허용수준까지 위험을 줄이는 근거가 명확. 단, 비용과 시간이 많이 소요됨.</div>
+    </div>
+  </div>
+  <div class="ra">
+    <div class="ran">4</div>
+    <div>
+      <div class="rat">복합 접근법 (Combined Approach)</div>
+      <div class="rad"><strong>고위험 영역은 상세 위험 분석을 수행하고, 나머지 영역은 기준선 접근법을 적용</strong>하는 혼합형 방식. 고위험 영역을 빠르게 식별하여 처리 가능. 단, 영역 구분이 잘못 수행될 경우 분석 비용이 낭비되거나 부적절한 대응책이 선택될 수 있음.</div>
+    </div>
+  </div>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">4</div><div class="st">정량적·정성적 분석 비교</div><span class="slb ld">★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>구분</th><th>정량적 분석</th><th>정성적 분석</th></tr></thead>
+  <tbody>
+    <tr><td><strong>방식</strong></td><td>금전적 가치로 위험 측정. ALE·SLE·ARO 계산.</td><td>전문가 판단·순위·비교로 위험 측정.</td></tr>
+    <tr><td><strong>방법</strong></td><td>공식 접근법·자료 분석법·확률·수학공식</td><td>델파이법·시나리오법·순위결정법</td></div></tr>
+    <tr><td><strong>장점</strong></td><td>객관적·금전적 가치로 의사결정 용이. 데이터 기반.</td><td>기가 더 쉽고, 금전적 파악 불필요. 전문 데이터 없어도 됨.</td></tr>
+    <tr><td><strong>단점</strong></td><td>신뢰할 만한 데이터 수집에 비용·노력 필요. 금액으로 환산하기 어려운 항목 존재.</td><td>중요한 요소 간 비교 어려움. 주관적.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dfb">
+  <div class="dfl">ALE(연간 예상 손실액) 계산 공식</div>
+  <p><code>ALE = SLE × ARO</code></p>
+  <p>• <strong>SLE(Single Loss Expectancy, 1회 예상 손실액)</strong> = 자산가치 × 노출계수(EF)<br>
+  • <strong>ARO(Annualized Rate of Occurrence, 연간 발생 빈도)</strong> = 연간 위협 발생 횟수<br>
+  • <strong>ALE(Annualized Loss Expectancy, 연간 예상 손실액)</strong> = SLE × ARO</p>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">5</div><div class="st">위험 처리 방법 4종</div><span class="slb le">★★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>처리 방법</th><th>조건</th><th>설명</th></tr></thead>
+  <tbody>
+    <tr class="tc-g"><td><strong>위험 수용 (Accept)</strong></td><td>위험 비용 ≤ 감수 비용</td><td>식별된 위험을 받아들이고 비용을 감수. 위험이 허용 가능한 수준이면 수용.</td></tr>
+    <tr class="tc-b"><td><strong>위험 감소 (Reduce)</strong></td><td>비용 효과적인 대책 존재</td><td>위험을 줄일 수 있는 보안 대책을 채택하여 구현. 보호 대책 적용으로 위험 수준 감소.</td></tr>
+    <tr class="tc-w"><td><strong>위험 전가 (Transfer)</strong></td><td>적절한 전가 방법 존재</td><td>위험을 제3자(보험·아웃소싱)를 통해 이전. 보험 가입이 대표적 사례.</td></tr>
+    <tr class="tc-r"><td><strong>위험 회피 (Avoid)</strong></td><td>어떤 조건도 충족되지 않음</td><td>위험이 존재하는 프로세스나 사업을 수행하지 않음으로써 위험 자체를 제거.</td></tr>
+  </tbody>
+</table></div>
+</div><!-- /tab-isms -->
+
+<!-- ════ TAB2: ISO/IEC 27001 ════ -->
+<div class="tab-pane" id="tab-iso27001">
+<div class="sh"><div class="sn2">1</div><div class="st">ISO/IEC 27001 역사·개요</div><span class="slb lg">★★★</span></div>
+<div class="dfb">
+  <div class="dfl">ISO/IEC 27001 역사</div>
+  <p>원래 영국 표준 <strong>BS7799</strong>에서 발전. BS7799 Part1 → ISO/IEC 17799, BS7799 Part2 → ISO/IEC 27001로 국제 표준화(2005년). BS7799 Part1은 정보보호 관리를 위한 실무 지침, Part2는 인증을 위한 관리체계 요구사항이었음.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>버전</th><th>통제 항목</th><th>영역 구분</th><th>주요 변경</th></tr></thead>
+  <tbody>
+    <tr class="tc-b"><td><strong>ISO 27001:2013</strong></td><td><strong>114개</strong></td><td>14개 영역 (Annex A)</td><td>기존 11개 영역에서 확대</td></tr>
+    <tr class="tc-w"><td><strong>ISO 27001:2022</strong></td><td><strong>93개</strong></td><td>4개 그룹 (조직·사람·물리·기술)</td><td>114→93개. 신설 11개, 23개 명칭 변경, 57개 병합. 유효기간 3년(2025년 11월까지 전환)</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">2</div><div class="st">ISO/IEC 27001:2013 — 14개 영역 114개 통제</div><span class="slb le">★★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>영역</th><th>항목 수</th><th>핵심 내용</th></tr></thead>
+  <tbody>
+    <tr><td><strong>A5 정보보호 정책</strong></td><td>2</td><td>정보보호 정책 수립·승인·검토</td></tr>
+    <tr><td><strong>A6 정보보호 조직</strong></td><td>7</td><td>내부 조직·모바일 기기·원격 근무</td></tr>
+    <tr><td><strong>A7 인적 자원 보안</strong></td><td>6</td><td>고용 전·고용 기간·고용 변경·종료 단계</td></tr>
+    <tr><td><strong>A8 자산 관리</strong></td><td>10</td><td>자산 목록·소유·이용·반환·정보 분류·매체 취급</td></tr>
+    <tr><td><strong>A9 접근 통제</strong></td><td>14</td><td>사용자 등록·접근 설정·특수 권한·로그인 절차·패스워드 관리</td></tr>
+    <tr><td><strong>A10 암호화</strong></td><td>2</td><td>암호 통제 사용 정책·키 관리</td></tr>
+    <tr><td><strong>A11 물리적 보안</strong></td><td>15</td><td>보안 구역·장비 보호·배선 보안·폐기</td></tr>
+    <tr><td><strong>A12 운영 보안</strong></td><td>14</td><td>운영 절차·변경관리·용량관리·백업·로그 모니터링·취약점 관리</td></tr>
+    <tr><td><strong>A13 통신 보안</strong></td><td>7</td><td>네트워크 통제·분리·정보 전송 정책·협약</td></tr>
+    <tr><td><strong>A14 시스템 도입·개발·보수</strong></td><td>13</td><td>시스템 보안 요구사항·개발 보안 정책·시험 데이터 보호</td></tr>
+    <tr><td><strong>A15 공급자 관계</strong></td><td>5</td><td>공급자 관계 보호·서비스 전달 관리</td></tr>
+    <tr><td><strong>A16 사고 관리</strong></td><td>7</td><td>사고 보고·대응·학습·증거 수집</td></tr>
+    <tr><td><strong>A17 연속성 관리</strong></td><td>4</td><td>정보보호 연속성·이중화</td></tr>
+    <tr class="tc-g"><td><strong>A18 준거성</strong></td><td>8</td><td>법적·계약 요구사항 준수·보안 검토</td></tr>
+    <tr class="tc-w"><td><strong>합계</strong></td><td><strong>114개</strong></td><td><strong>14개 영역</strong></td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">3</div><div class="st">ISO/IEC 27001:2022 — 주요 변경 및 신설 항목</div><span class="slb lo">★★ 최신 개정</span></div>
+<div class="inf-w"><strong>2022 개정 핵심:</strong> 114개 → <strong>93개</strong>로 통합. 기존 14개 영역에서 <strong>4개 그룹(A5 조직·A6 사람·A7 물리적·A8 기술적)</strong>으로 재편. 신설 항목 11개 포함.</div>
+
+<div class="tw"><table>
+  <thead><tr><th>신설 항목</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr><td>A5.7 위협 인텔리전스</td><td>Threat Intelligence 수집·분석·활용</td></tr>
+    <tr><td>A5.23 클라우드 서비스 보안</td><td>클라우드 서비스 이용 시 정보보안</td></tr>
+    <tr><td>A5.30 BCP를 위한 ICT 준비</td><td>ICT readiness for business continuity</td></tr>
+    <tr><td>A8.9 구성 관리</td><td>Configuration management</td></tr>
+    <tr><td>A8.10 정보 삭제</td><td>Information deletion</td></tr>
+    <tr><td>A8.11 데이터 마스킹</td><td>Data masking</td></tr>
+    <tr><td>A8.12 데이터 유출 방지</td><td>Data leakage prevention</td></tr>
+    <tr><td>A8.16 모니터링 활동</td><td>Monitoring activities</td></tr>
+    <tr><td>A8.23 웹 필터링</td><td>Web filtering</td></tr>
+    <tr class="tc-g"><td>A8.28 보안 코딩</td><td>Secure coding</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">4</div><div class="st">ISO/IEC 27000 Family</div><span class="slb ld">★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>표준</th><th>내용</th></tr></thead>
+  <tbody>
+    <tr class="tc-b"><td><strong>ISO/IEC 27000</strong></td><td>Overview &amp; vocabulary (개요 및 용어)</td></tr>
+    <tr class="tc-w"><td><strong>ISO/IEC 27001</strong></td><td>ISMS Requirements (관리체계 요구사항) — <strong>인증 기준</strong></td></tr>
+    <tr><td><strong>ISO/IEC 27002</strong></td><td>Code of practice for information security management (실무 가이드)</td></tr>
+    <tr><td><strong>ISO/IEC 27003</strong></td><td>ISMS Implementation guidelines (구현 지침)</td></tr>
+    <tr><td><strong>ISO/IEC 27004</strong></td><td>ISMS measurement (성과 측정)</td></tr>
+    <tr><td><strong>ISO/IEC 27005</strong></td><td>Information Security Risk management (위험 관리)</td></tr>
+    <tr><td><strong>ISO/IEC 27017</strong></td><td>Cloud computing security and privacy (클라우드 보안)</td></tr>
+  </tbody>
+</table></div>
+</div><!-- /tab-iso27001 -->
+
+<!-- ════ TAB3: ISMS-P ════ -->
+<div class="tab-pane" id="tab-ismsp">
+<div class="sh"><div class="sn2">1</div><div class="st">ISMS-P — 국내 정보보호 관리체계 인증</div><span class="slb le">★★★ 매년 출제</span></div>
+<div class="dfb">
+  <div class="dfl">ISMS-P 정의</div>
+  <p>ISMS-P(정보보호 및 개인정보보호 관리체계)는 <strong>정보보호 관리체계(ISMS)와 개인정보보호 관리체계(PIMS)를 통합한 인증 제도</strong>. 정보통신망법과 개인정보보호법을 근간으로 하는 국내 인증 제도. 인증을 받고자 하는 신청기관은 ISMS 또는 ISMS-P 중 선택하여 신청 가능.</p>
+</div>
+
+<div class="tw"><table>
+  <thead><tr><th>구분</th><th>ISMS</th><th>ISMS-P</th></tr></thead>
+  <tbody>
+    <tr><td><strong>적용 영역</strong></td><td>2개 영역</td><td>3개 영역</td></tr>
+    <tr class="tc-b"><td><strong>인증 기준 수</strong></td><td><strong>80개</strong></td><td><strong>102개</strong></td></tr>
+    <tr><td><strong>내용</strong></td><td>관리체계 수립·운영(16개) + 보호대책 요구사항(64개)</td><td>관리체계 수립·운영(16개) + 보호대책 요구사항(64개) + 개인정보 처리 단계별(21개+추가)</td></tr>
+    <tr><td><strong>초점</strong></td><td>정보보호 전반</td><td>정보보호 + 개인정보보호</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">2</div><div class="st">ISMS-P 인증 기준 구성 — 3영역 102개</div><span class="slb le">★★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>영역</th><th>분야</th><th>항목 수</th><th>ISMS</th><th>ISMS-P</th></tr></thead>
+  <tbody>
+    <tr class="tc-b"><td rowspan="4"><strong>1. 관리체계<br>수립 및 운영</strong><br>(16개)</td><td>1.1 관리체계 기반 마련</td><td>6개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-b"><td>1.2 위험 관리</td><td>4개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-b"><td>1.3 관리체계 운영</td><td>3개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-b"><td>1.4 관리체계 점검·개선</td><td>3개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td rowspan="12"><strong>2. 보호대책<br>요구사항</strong><br>(64개)</td><td>2.1 정책·조직·자산 관리</td><td>3개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.2 인적 보안</td><td>6개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.3 외부자 보안</td><td>4개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.4 물리 보안</td><td>7개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.5 인증 및 권한 관리</td><td>6개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.6 접근 통제</td><td>7개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.7 암호화 적용</td><td>2개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.8 시스템 도입·개발 보안</td><td>6개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.9 시스템 및 서비스 운영 관리</td><td>7개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.10 시스템 및 서비스 보안</td><td>9개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.11 사고 예방 및 대응</td><td>5개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-g"><td>2.12 재해 복구</td><td>2개</td><td>O</td><td>O</td></tr>
+    <tr class="tc-v"><td rowspan="5"><strong>3. 개인정보<br>처리 단계별</strong><br>(21개)</td><td>3.1 개인정보 수집 시 조치</td><td>7개</td><td>-</td><td>O</td></tr>
+    <tr class="tc-v"><td>3.2 개인정보 보유 및 이용</td><td>5개</td><td>-</td><td>O</td></tr>
+    <tr class="tc-v"><td>3.3 개인정보 제공 시 조치</td><td>4개</td><td>-</td><td>O</td></tr>
+    <tr class="tc-v"><td>3.4 개인정보 파기 시 조치</td><td>2개</td><td>-</td><td>O</td></tr>
+    <tr class="tc-v"><td>3.5 정보주체 권리 보호</td><td>3개</td><td>-</td><td>O</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">3</div><div class="st">ISMS-P 인증 절차·유효기간</div><span class="slb le">★★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>심사 종류</th><th>내용</th><th>주기</th></tr></thead>
+  <tbody>
+    <tr class="tc-b"><td><strong>최초 심사</strong></td><td>처음으로 인증을 취득하기 위한 심사</td><td>인증 취득 시 1회</td></tr>
+    <tr><td><strong>사후 심사</strong></td><td>인증 유지를 위한 정기 심사. 미신청 시 인증 취소.</td><td><strong>매년 1회 이상</strong> (인증발급일 기준 매 1년 이전)</td></tr>
+    <tr class="tc-g"><td><strong>갱신 심사</strong></td><td>인증 유효기간 만료 전 갱신을 위한 심사</td><td>만료일 이전 신청</td></tr>
+  </tbody>
+</table></div>
+
+<div class="inf-g"><strong>인증 유효기간:</strong> 최초 심사를 통해 인증을 취득하면 <strong>3년</strong>의 유효기간 부여. 유효기간 중 매년 1회 이상 사후 심사 신청 필요. 의무 대상자가 아니더라도 자발적으로 신청 가능.</div>
+
+<div class="trap">
+  <div class="th"><span>⚠</span><span class="tht">함정 ★★★ — ISMS vs ISMS-P 인증 기준 수 혼동 (2022 군무원 출제)</span></div>
+  <div class="tb">
+    <div class="tq">"ISMS-P 인증을 받고자 하는 신청기관은 2개 영역에서 80개의 인증기준을 적용받게 된다" → <span class="vw">✗ 오답</span></div>
+    <p><strong>ISMS = 2개 영역, 80개</strong> / <strong>ISMS-P = 3개 영역, 102개</strong>. 80개는 ISMS 기준. ISMS-P는 개인정보 처리 단계별 요구사항 21개가 추가되어 102개.</p>
+    <div class="tq">"위협관리(위험관리 아님)는 관리체계 수립 및 운영의 분야이다" → <span class="vw">✗ 오답</span></div>
+    <p>올바른 분야명 = <strong>위험 관리(1.2)</strong>. "위협관리"는 ISMS-P 분야명이 아님.</p>
+  </div>
+</div>
+</div><!-- /tab-ismsp -->
+
+<!-- ════ TAB4: TCSEC·ITSEC ════ -->
+<div class="tab-pane" id="tab-tcsec">
+<div class="sh"><div class="sn2">1</div><div class="st">TCSEC (오렌지북) — 미국</div><span class="slb le">★★★</span></div>
+<div class="dfb">
+  <div class="dfl">TCSEC 개요</div>
+  <p>TCSEC(Trusted Computer System Evaluation Criteria)는 <strong>1983년 미국 국방부에서 제정, 1985년 출판된 '오렌지북(Orange Book)'</strong>으로 알려진 컴퓨터 시스템 보안 평가 기준. <strong>7개 보안 등급(D, C1, C2, B1, B2, B3, A1)</strong>으로 분류. 높은 등급으로 갈수록 보증 요소가 추가됨. <strong>기밀성 중심</strong> 평가 기준.</p>
+</div>
+
+<div class="grade-list">
+  <div class="grade"><div class="gl" style="background:#374151;">D</div><div><div class="gt">D — Minimal Protection (최소 보호)</div><div class="gd">보안이 없는 시스템. 평가 기준을 충족하지 못한 경우.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#0369a1;">C1</div><div><div class="gt">C1 — Discretionary Security Protection (임의적 보호)</div><div class="gd">일반적인 로그인이 가능한 시스템. 모든 파일에 대한 접근 권한 설정 가능. 특정 사용자만 제한 가능. <strong>유닉스 시스템이 C1에 해당</strong>.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#1a7a4a;">C2</div><div><div class="gt">C2 — Controlled Access Protection (통제된 접근 보호)</div><div class="gd">그룹 ID에 따라 제어가 가능한 시스템. 보안 감사 가능하며 특정 사용자의 접근 거부 가능. <strong>윈도우 NT 4.0과 현재 사용되는 대부분의 유닉스 시스템이 C2에 해당</strong>.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#b45309;">B1</div><div><div class="gt">B1 — Labeled Security (레이블 보안)</div><div class="gd">시스템 내의 보안 레이블을 부여할 수 있고, 각 파일에 대한 보안 레이블 설정 가능. 시스템 이름이나 레이블에 대한 설정 가능.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#6d28d9;">B2</div><div><div class="gt">B2 — Structured Protection (구조적 보호)</div><div class="gd">보안 정책이 명확하며 B1의 모든 기능을 포함. 일부 유닉스가 B2를 제공했고 윈도우 2000은 B2 수준이나 아직 인증받지 않음.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#c0392b;">B3</div><div><div class="gt">B3 — Security Domains (보안 영역)</div><div class="gd">불필요한 코드 모두 제거하고 설계 명세에 따른 분석 수행. 시스템 파일에 대한 접근 제한, 위험 사항 관리. B3까지 인증받은 시스템은 극히 드묾.</div></div></div>
+  <div class="grade"><div class="gl" style="background:#1a2540;">A1</div><div><div class="gt">A1 — Verified Design (검증된 설계)</div><div class="gd">수학적으로 완벽한 시스템. A1까지 인증받은 시스템이 없으므로 <strong>사실상 이상적인 목표일 뿐</strong>.</div></div></div>
+</div>
+
+<div class="trap">
+  <div class="th"><span>⚠</span><span class="tht">함정 ★★★ — TCSEC 등급 연결 혼동 (경찰공무원 출제)</span></div>
+  <div class="tb">
+    <div class="tq">"A 등급 — 통제된 보호(Controlled Protection)" → <span class="vw">✗</span> A = Verified Design(검증된 설계). C2 = Controlled Access Protection.</div>
+    <div class="tq">"D 등급 — 최대 보호(Maximum Protection)" → <span class="vw">✗</span> D = Minimal Protection(최소 보호). A1이 가장 높은 등급.</div>
+  </div>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">2</div><div class="st">ITSEC — 유럽</div><span class="slb ld">★★★</span></div>
+<div class="dfb">
+  <div class="dfl">ITSEC 개요</div>
+  <p>ITSEC(Information Technology Security Evaluation Criteria)는 <strong>영국·독일·프랑스·네덜란드 4개국</strong>이 각자 정보보호 시스템 기준을 제정하여 시행하던 4개 제품의 상호 인정 및 평가 기준 차이에 따른 보호 비용 절감을 위해 <strong>1991년 ITSEC v1.2를 제정</strong>. 유럽형 보안 기준.</p>
+</div>
+<div class="tw"><table>
+  <thead><tr><th>구분</th><th>TCSEC (미국)</th><th>ITSEC (유럽)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>제정 주체</strong></td><td>미국 국방부 (NSA/NCSC)</td><td>영국·독일·프랑스·네덜란드 4개국</td></tr>
+    <tr><td><strong>중점</strong></td><td><strong>기밀성</strong> 중심</td><td>기밀성·무결성·가용성 모두 다룸</td></tr>
+    <tr class="tc-r"><td><strong>기능성·보증성</strong></td><td><strong>묶어서</strong> 평가 (분리 안 함)</td><td><strong>분리하여</strong> 평가 ← 핵심 차이!</td></tr>
+    <tr><td><strong>유연성</strong></td><td>낮음</td><td><strong>더 높음</strong> (다양한 보안 요구 수용)</td></tr>
+    <tr><td><strong>등급 체계</strong></td><td>D/C1/C2/B1/B2/B3/A1 (7등급)</td><td>E0~E6 (7등급)</td></tr>
+    <tr><td><strong>TCSEC 호환</strong></td><td>-</td><td>F-C1, F-C2, F-B1, F-B2, F-B3 호환 등급 존재</td></tr>
+  </tbody>
+</table></div>
+</div><!-- /tab-tcsec -->
+
+<!-- ════ TAB5: CC ════ -->
+<div class="tab-pane" id="tab-cc">
+<div class="sh"><div class="sn2">1</div><div class="st">CC (Common Criteria, 공통 기준)</div><span class="slb le">★★★ 매년 출제</span></div>
+<div class="dfb">
+  <div class="dfl">CC 정의</div>
+  <p>CC(Common Criteria)는 <strong>국제 사회에서 널리 사용되는 IT 제품의 보안 기능을 평가하는 국제 기준</strong>. 1993년 CTCPEC·FC·ITSEC·TCSEC이 통합되어 발전. 1999년 6월 국제 표준(<strong>ISO/IEC 15408</strong>)으로 승인. CCRA(CC Recognition Arrangement) 상호인정협정을 통해 각국이 인증서를 상호 인정.</p>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">2</div><div class="st">CC 평가 보증 등급 (EAL 1~7)</div><span class="slb le">★★★</span></div>
+<div class="eal-grid">
+  <div class="eal">
+    <div class="eal-num">EAL 1</div>
+    <div class="eal-name">기능 시험 (Functionally Tested)</div>
+    <div class="eal-desc">보안 관련 평가를 요구하지 않는 시스템. 올바른 동작을 확인하기 위한 최소 수준.</div>
+  </div>
+  <div class="eal">
+    <div class="eal-num">EAL 2</div>
+    <div class="eal-name">구조 시험 (Structurally Tested)</div>
+    <div class="eal-desc">알려진 취약점에 대한 검사 요구. 낮은~중간 수준 보안에 적용. 구조적 시험 수행.</div>
+  </div>
+  <div class="eal">
+    <div class="eal-num">EAL 3</div>
+    <div class="eal-name">방법론적 시험·점검</div>
+    <div class="eal-desc">중간 수준의 보안이 필요한 환경. TOE의 철저한 시험. 상당한 비용이 들지 않는 수준.</div>
+  </div>
+  <div class="eal">
+    <div class="eal-num">EAL 4</div>
+    <div class="eal-name">방법론적 설계·시험·검토</div>
+    <div class="eal-desc">낮은~높은 수준의 설계 요구. 중간~높은 수준의 보안에 적용. 독립적 보안 평가 포함.</div>
+  </div>
+  <div class="eal">
+    <div class="eal-num">EAL 5</div>
+    <div class="eal-name">준정형적 설계·시험</div>
+    <div class="eal-desc">형식 모델·기능적 명세의 어느 정도 형식적 표현. 은닉 채널 설계도 구성.</div>
+  </div>
+  <div class="eal">
+    <div class="eal-num">EAL 6</div>
+    <div class="eal-name">준정형적 검증 설계·시험</div>
+    <div class="eal-desc">엄격한 개발 환경에서 특별한 보안 공학으로 높은 보증. 높은 공격자를 견딜 수 있는 취약점 분석.</div>
+  </div>
+  <div class="eal" style="grid-column:1/-1;border-color:var(--r);">
+    <div class="eal-num" style="color:var(--r);">EAL 7 ← 가장 엄격</div>
+    <div class="eal-name">정형적 검증 설계·시험 (Formally Verified Design &amp; Tested)</div>
+    <div class="eal-desc">기능적 명세의 형식적 표현, 고급 수준의 설계. 완전한 독립적 시험. <strong>가장 엄격한(Formally Verified) 보증 등급. 총 7개 등급(EAL1~EAL7).</strong></div>
+  </div>
+</div>
+
+<div class="trap">
+  <div class="th"><span>⚠</span><span class="tht">함정 ★★★ — CC 등급 수 오답 (2025 법원직·2014 국가직 출제)</span></div>
+  <div class="tb">
+    <div class="tq">"CC는 EAL로 보안 수준을 평가받는데, 이는 5단계로 구성되어 있다" → <span class="vw">✗ 오답</span> (2025 법원직)</div>
+    <p>CC EAL = <strong>EAL1~EAL7, 총 7개 등급</strong>. 5단계가 아님. "보증 등급은 5개"로 출제하여 함정으로 사용.</p>
+    <div class="tq">"국제공통평가기준은 소개 및 일반모델, 보안기능요구사항, 보증요구사항으로 구성되고, 보증 등급은 5개이다" → <span class="vw">✗ 오답</span> (2014 국가직)</div>
+    <p>CC = Part1(소개·일반모델), Part2(보안기능요구사항), Part3(보증요구사항) 3개 파트 맞음. 보증 등급 = <strong>7개(EAL1~7)</strong>. "5개"가 오답.</p>
+  </div>
+</div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">3</div><div class="st">PP · ST · TOE 비교</div><span class="slb le">★★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>개념</th><th>PP (보호 프로파일)</th><th>ST (보안 목표 명세서)</th><th>TOE</th></tr></thead>
+  <tbody>
+    <tr><td><strong>영문</strong></td><td>Protection Profile</td><td>Security Target</td><td>Target Of Evaluation</td></tr>
+    <tr class="tc-b"><td><strong>특성</strong></td><td><strong>구현에 독립적</strong> (제품군)</td><td><strong>구현에 종속적</strong> (특정 제품)</td><td>평가 대상 IT 제품/시스템</td></tr>
+    <tr><td><strong>대상</strong></td><td>제품 범주 전체</td><td>특정 제품 또는 시스템</td><td>평가를 받는 실제 시스템</td></tr>
+    <tr><td><strong>작성 주체</strong></td><td>사용자 또는 사용자 그룹</td><td>제품 개발자</td><td>-</td></tr>
+    <tr><td><strong>관계</strong></td><td>여러 제품 또는 동일한 유형의 PP 수 있음. PP는 ST와 일치하지 않을 수 있음.</td><td>ST는 특정 제품에 대한 상세 명세서. ST는 PP와 일치해야 함.</td><td>TOE는 ST와 PP에 의거하여 평가됨.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="dv"></div>
+<div class="sh"><div class="sn2">4</div><div class="st">CCRA — 상호인정협정</div><span class="slb ld">★★</span></div>
+<div class="tw"><table>
+  <thead><tr><th>구분</th><th>CAP (Certificate Authorizing Participants)</th><th>CCP (Certificate Consuming Participants)</th></tr></thead>
+  <tbody>
+    <tr><td><strong>자격</strong></td><td><strong>인증서 발행국</strong> (평가·인증기관 보유)</td><td><strong>인증서 수용국</strong> (인증기관 없음)</td></tr>
+    <tr><td><strong>역할</strong></td><td>자국 내 CCRA 공인 평가·인증기관 보유. 타국 인증서 인정 + 자국에서 발행 가능.</td><td>다른 국가에서 발행한 인증서만 인정. 자국 내 발행 없음.</td></tr>
+    <tr class="tc-g"><td><strong>한국</strong></td><td>한국 = <strong>CAP (인증서 발행국)</strong></td><td>-</td></tr>
+    <tr><td><strong>CAP 주요국</strong></td><td>미국·캐나다·영국·프랑스·독일·호주·뉴질랜드·일본·한국</td><td>네덜란드·이탈리아·그리스·핀란드·노르웨이·스페인 등</td></tr>
+  </tbody>
+</table></div>
+
+<div class="mem">
+  <div class="mt">📋 10단원 전체 핵심 암기</div>
+  <div class="mi">
+    <div class="mr"><span class="mk">PDCA</span><span class="mv">Plan(기반마련·정책) → Do(운영·구현) → Check(점검) → Act(개선). <strong>Approve 없음</strong>.</span></div>
+    <div class="mr"><span class="mk">ALE 공식</span><span class="mv"><strong>ALE = SLE × ARO</strong>. SLE=자산가치×노출계수. ARO=연간발생빈도. (+)가 아님.</span></div>
+    <div class="mr"><span class="mk">위험처리 4종</span><span class="mv"><strong>수용·감소·전가·회피</strong>. 전가=보험·아웃소싱. 회피=사업 자체 안 함.</span></div>
+    <div class="mr"><span class="mk">위험분석 4종</span><span class="mv">기준선(체크리스트) / 비정형(전문가 경험) / <strong>상세(자산·위협·취약성)</strong> / 복합(혼합)</span></div>
+    <div class="mr"><span class="mk">ISO 27001:2013</span><span class="mv"><strong>114개</strong> 통제, 14개 영역. BS7799 기반.</span></div>
+    <div class="mr"><span class="mk">ISO 27001:2022</span><span class="mv"><strong>93개</strong> 통제, 4개 그룹. 신설 11개 포함.</span></div>
+    <div class="mr"><span class="mk">ISMS = 80개</span><span class="mv">2영역(관리체계수립운영 16개 + 보호대책 64개)</span></div>
+    <div class="mr"><span class="mk">ISMS-P = 102개</span><span class="mv">3영역(+개인정보처리단계별 21개 추가). 인증 유효기간 <strong>3년</strong>, 매년 사후심사.</span></div>
+    <div class="mr"><span class="mk">TCSEC 7등급</span><span class="mv">D→C1→C2→B1→B2→B3→<strong>A1(최고)</strong>. C2=윈도NT·유닉스. 오렌지북. 기밀성 중심.</span></div>
+    <div class="mr"><span class="mk">ITSEC</span><span class="mv">영국·독일·프랑스·네덜란드 4개국. <strong>기능성·보증성 분리</strong>. TCSEC보다 유연함.</span></div>
+    <div class="mr"><span class="mk">CC EAL 7등급</span><span class="mv">EAL1~EAL7. <strong>EAL7 = 가장 엄격(Formally Verified)</strong>. ISO/IEC 15408.</span></div>
+    <div class="mr"><span class="mk">PP vs ST</span><span class="mv">PP=<strong>구현에 독립적·제품군</strong> / ST=<strong>구현에 종속적·특정 제품</strong></span></div>
+    <div class="mr"><span class="mk">한국 = CAP</span><span class="mv">CCRA 인증서 발행국. CCRA에 의해 공인된 평가·인증기관 보유.</span></div>
+  </div>
+</div>
+</div><!-- /tab-cc -->
+
+<!-- ════ TAB6: 기출 ════ -->
+<div class="tab-pane" id="tab-exam">
+<div class="sh"><div class="sn2">📝</div><div class="st">기출문제 전수 해설 — 12문제</div><span class="slb le">연도순</span></div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2014 국가직 9급 · 위험관리 요소 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">위험 관리에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① 위협 정도, 취약성 정도, 자산 가치로 산출할 수 있다.</div>
+      <div class="op on">② 취약성은 자산의 weakness 또는 시스템의 취약한 부분일 수 있다.</div>
+      <div class="op on">③ 위험은 편리한 기능이나 유용한 기능을 줄임으로써 감소할 수 있다.</div>
+      <div class="op ow">④ 위협 식별, 취약점 식별, 자산 식별로 이루어진다. → <u>위험 분석</u>에 자산 식별이 별도로 수행됨</div>
+    </div>
+    <div class="ex"><strong>정답 ④</strong> — 위험 관리의 핵심 구성 요소: <strong>자산·위협·취약점·대책·위험</strong>. 위험 분석 절차에서 자산 식별이 선행되며, "위협 식별·취약점 식별·자산 식별"로 이루어진다는 표현 자체는 맞으나 자산 식별이 위험 분석의 별도 단계임을 확인.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2014 국가직 9급 · CC(공통기준) 오답 — EAL 5개</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">국제공통평가기준(Common Criteria)에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① 정보보호 측면에서 정보보호 기능이 있는 IT 제품의 안전성을 보증·평가하는 기준이다.</div>
+      <div class="op ow">② 국제공통평가기준은 소개 및 일반모델, 보안기능요구사항, 보증요구사항으로 구성되고, 보증 등급은 <u>5개</u>이다.</div>
+      <div class="op on">③ 보안기능요구사항과 보증요구사항의 구조는 클래스로 구성된다.</div>
+      <div class="op on">④ CCRA는 정보보호제품의 평가·인증 결과를 가입 국가 간 상호 인정하는 협정으로서 미국, 영국, 프랑스 등을 중심으로 시작되었다.</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — CC는 EAL(Evaluation Assurance Level)로 평가하며 <strong>EAL1~EAL7, 총 7개 등급</strong>. "5개"가 틀림. Part1(소개·일반모델)·Part2(보안기능요구사항)·Part3(보증요구사항) 3파트 구성은 맞음.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2015 국가직 9급 · CC 보호 프로파일(PP) 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">국제공통평가기준(Common Criteria)에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① 국가마다 서로 다른 정보보호시스템 평가기준을 연동하고 평가 결과를 상호인증하기 위해 제정된 평가기준이다.</div>
+      <div class="op ow">② 보호 프로파일(Protection Profiles)은 특정 제품이나 시스템에만 종속되어 적용하는 <u>보안기능 수단과 보증수단을 기술한 문서</u>이다.</div>
+      <div class="op on">③ 평가 보증 등급(EAL)에서 가장 엄격한(formally verified) 등급은 EAL7이다.</div>
+      <div class="op on">④ 보안 요구조건을 명세화하고 평가기준을 정의하기 위한 ISO/IEC 15408 표준이다.</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — <strong>PP(보호 프로파일) = 구현에 독립적, 제품군</strong>. "특정 제품에 종속"은 <strong>ST(보안 목표 명세서)</strong>의 설명. PP는 특정 제품이 아닌 제품 범주(제품군)에 대한 보안 요구사항 문서.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2016 국가직 9급 · 위협·취약점·위험 매칭</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">보안 용어에 대해 바르게 짝지어진 것은?<br>ㄱ. 위협이 될 수 있는 원하지 않는 사건이나 행위자<br>ㄴ. 원하지 않는 사건이 발생하여 손실 또는 부정적 영향을 미칠 가능성<br>ㄷ. 취약점으로서 이용될 수 있는 약점</div>
+    <div class="eo">
+      <div class="op ow">① ㄱ=위협, ㄴ=취약점, ㄷ=위험</div>
+      <div class="op or">② ㄱ=위협, ㄴ=위험, ㄷ=취약점</div>
+      <div class="op ow">③ ㄱ=취약점, ㄴ=위협, ㄷ=위험</div>
+      <div class="op ow">④ ㄱ=위험, ㄴ=위험, ㄷ=취약점</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — ㄱ=<strong>위협</strong>(Threat: 손상시킬 수 있는 행위자) / ㄴ=<strong>위험</strong>(Risk: 손실 발생 가능성) / ㄷ=<strong>취약점</strong>(Vulnerability: 이용될 수 있는 약점).</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2016 국가직 9급 · ISO 27001 PDCA — Act 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">ISO/IEC 27001의 보안위험관리를 위한 PDCA에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① 위험을 식별하기 위하여 선행되어야 하는 프로세스이다.</div>
+      <div class="op on">② Plan 단계에서는 보안 정책, 목적, 프로세스를 수립한다.</div>
+      <div class="op on">③ Do 단계에서는 프로세스를 구현하고 운영한다.</div>
+      <div class="op ow">④ Act 단계에서 모니터링하고 점검한다.</div>
+    </div>
+    <div class="ex"><strong>정답 ④</strong> — <strong>모니터링·점검 = Check 단계</strong>. Act = 개선(Improvement). PDCA: Plan(수립)→Do(실행)→Check(점검·모니터링)→Act(개선).</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2018 지방직 9급 · ALE = SLE × ARO</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">ALE(연간예상손실액), SLE(1회손실예상액), ARO(연간발생빈도) 사이의 관계로 옳은 것은?</div>
+    <div class="eo">
+      <div class="op ow">① ALE = SLE + ARO</div>
+      <div class="op or">② ALE = SLE × ARO</div>
+      <div class="op ow">③ SLE = ALE + ARO</div>
+      <div class="op ow">④ SLE = ALE × ARO</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — <strong>ALE = SLE × ARO</strong>. 연간 예상 손실 = 1회 손실 × 연간 발생 빈도. 더하기(+)가 아닌 곱하기(×). 예: SLE=1000만원, ARO=0.1(10년에 1번) → ALE=100만원.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2019 지방직 9급 · ISMS-P 정의</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">정보보호와 개인정보보호를 위한 일련의 조치와 활동이 인증기준에 맞게 체계적이고 지속적으로 관리되고 운영되고 있음을 증명하는 제도는?</div>
+    <div class="eo">
+      <div class="op ow">① PIPL-P</div>
+      <div class="op ow">② ISMS-I</div>
+      <div class="op ow">③ PIMS-I</div>
+      <div class="op or">④ ISMS-P</div>
+    </div>
+    <div class="ex"><strong>정답 ④</strong> — ISMS-P = 정보보호 및 개인정보보호 관리체계 인증. 정보보호를 위한 일련의 조치와 활동이 인증기준에 맞게 체계적·지속적으로 운영됨을 증명.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2020 경찰공무원 · PDCA "Approve" 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">ISO 27001에서 제시한 정보보안관리 PDCA 모델의 단계별 이행 내용으로 가장 적절하지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① Plan 단계에서 보안 정책, 목적, 프로세스 및 절차를 수립한다.</div>
+      <div class="op on">② Do 단계에서 정책, 통제, 위험처리 프로세스를 구현하고 수행한다.</div>
+      <div class="op on">③ Check 단계에서 프로세스 수행을 모니터링하고 점검한다.</div>
+      <div class="op ow">④ Approve 단계에서 프로세스 진행에 대한 최고경영진의 승인을 획득한다.</div>
+    </div>
+    <div class="ex"><strong>정답 ④</strong> — PDCA = <strong>Plan·Do·Check·Act</strong>. <strong>"Approve"는 PDCA에 없음</strong>. 4번째 단계는 Act(개선). "Approve 단계"는 존재하지 않는 허구의 단계.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2021 경찰공무원 · TCSEC vs ITSEC 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">TCSEC과 ITSEC의 설명으로 가장 적절하지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① 기능성과 보증성 측면에서 ITSEC은 분리하여 평가하는 반면, TCSEC은 묶어서 평가한다.</div>
+      <div class="op ow">② TCSEC은 ITSEC보다 나은 <u>유연성</u>을 제공하고, ITSEC은 기밀성에 대처하는 반면에 TCSEC은 무결성·가용성·기밀성에 모두 대처한다.</div>
+      <div class="op on">③ ITSEC은 유럽 국가들이 평가 기준이 상이함에 따른 불합리함을 보완하기 위하여 작성한 유럽형 보안기준이다.</div>
+      <div class="op on">④ TCSEC은 D~A1까지 총 7개의 세부 보안등급이 있다.</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — <strong>ITSEC</strong>이 TCSEC보다 <strong>더 높은 유연성</strong> 제공. TCSEC = 기밀성 중심. ITSEC = 기밀성·무결성·가용성 모두 다룸. ②에서 "TCSEC이 유연성 높다"와 "ITSEC이 기밀성만 대처"가 모두 틀림.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2021 경찰공무원 · EAL2 = 구조적 시험</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">다음 CC(Common Criteria)에 해당하는 EAL 등급으로 가장 적절한 것은?<br>· TOE 명세서에 기반한 독립적인 시험 요구<br>· 구조적 시험(Structurally Tested)<br>· 낮은 수준에서 중간 수준의 보안이 필요할 경우</div>
+    <div class="eo">
+      <div class="op ow">① EAL1</div>
+      <div class="op or">② EAL2</div>
+      <div class="op ow">③ EAL3</div>
+      <div class="op ow">④ EAL4</div>
+    </div>
+    <div class="ex"><strong>정답 ②</strong> — <strong>EAL2 = 구조 시험(Structurally Tested)</strong>. 낮은~중간 수준 보안에 적용. EAL1=기능시험. EAL3=방법론적 시험·점검. EAL4=방법론적 설계·시험·검토.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2022 군무원 7급 · ISMS-P 80개 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">국내 정보보호 관리체계 및 인증제도에 대한 설명으로 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op ow">① ISMS-P 인증을 받고자 하는 신청기관은 '관리체계 수립 및 운영', '보호대책 요구사항'의 2개 영역에서 <u>80개</u>의 인증기준을 적용받게 된다.</div>
+      <div class="op on">② 관리체계 수립 및 운영은 기반마련·위험관리·관리체계 운영·점검 및 개선의 4개 분야 16개 인증기준으로 구성된다.</div>
+      <div class="op on">③ ISMS 인증은 의무 대상자가 아니더라도 자발적으로 신청하여 인증심사를 받을 수 있다.</div>
+      <div class="op on">④ 정보보호 관리체계를 유지하는 기업에 보안 수준을 측정하여 '우수', '최우수' 등급을 부여하는 정보보호 등급제 인증제도가 운영되고 있다.</div>
+    </div>
+    <div class="ex"><strong>정답 ①</strong> — <strong>2개 영역 80개 = ISMS 기준</strong>. <strong>ISMS-P = 3개 영역, 102개</strong>. ①에서 "ISMS-P를 받고자 하는 신청기관이 2개 영역 80개를 적용받는다"는 틀림. 80개는 ISMS 기준이며, ISMS-P는 개인정보 처리 단계별 21개가 추가된 102개.</div>
+  </div>
+</div>
+
+<div class="ec">
+  <div class="eh"><span class="ey">📄 2025 법원직 9급 · CC EAL 5단계 오답</span><span class="es">★★★</span></div>
+  <div class="eb">
+    <div class="eq">CC(Common Criteria) 인증에 관한 설명 중 가장 옳지 않은 것은?</div>
+    <div class="eo">
+      <div class="op on">① CC 인증은 정보보호 시스템의 보안 기능 요구사항과 보증요구사항 평가를 위해 공통으로 제공되는 국제 평가 기준이다.</div>
+      <div class="op on">② PP(보호 프로파일), ST(보안 목표 명세서), TOE(평가 대상)으로 구성된다.</div>
+      <div class="op ow">③ 각 시스템은 EAL(Evaluation Assurance Level)로 보안 수준을 평가 받는데, 이는 <u>5단계</u>로 구성되어 있다.</div>
+      <div class="op on">④ 대한민국은 자국 내 CCRA에 의해 공인된 평가 및 인증기관을 보유하고 있는 인증서 발행국에 속해 있다.</div>
+    </div>
+    <div class="ex"><strong>정답 ③</strong> — EAL = <strong>EAL1~EAL7, 7단계</strong>. "5단계"가 틀림. ④한국 = CAP(인증서 발행국) 맞음. ②PP·ST·TOE 구성 맞음.</div>
+  </div>
+</div>
+
+<div class="dv"></div>
+<ul class="cl">
+  <li class="clw">"PDCA 중 Approve 단계에서 최고경영진 승인" → ✗ (Act=개선, Approve 없음)</li>
+  <li class="clw">"ALE = SLE + ARO" → ✗ (ALE = SLE × ARO, 곱하기)</li>
+  <li class="clw">"CC EAL = 5단계" → ✗ (EAL1~EAL7, 7단계)</li>
+  <li class="clw">"ISMS-P = 2개 영역 80개" → ✗ (80개=ISMS / ISMS-P=3개 영역 102개)</li>
+  <li class="clw">"TCSEC이 ITSEC보다 유연성 높음" → ✗ (ITSEC이 더 유연함)</li>
+  <li class="clw">"PP = 특정 제품에 종속" → ✗ (PP=구현 독립적·제품군 / ST=특정 제품)</li>
+  <li class="clr">"ALE = SLE × ARO" → ✓</li>
+  <li class="clr">"CC EAL7 = 가장 엄격(Formally Verified)" → ✓</li>
+  <li class="clr">"ITSEC = 기능성·보증성 분리 평가, TCSEC = 묶어서 평가" → ✓</li>
+  <li class="clr">"ISMS-P 인증 유효기간 3년, 매년 사후심사" → ✓</li>
+</ul>
+
+<div class="ft">
+  <span>정보보안 합격전략 교재 · INHYUK PI</span>
+  <span>Chapter 10 · 정보보호 관리와 표준 완전 교재 · 2026 목표</span>
+</div>
+</div><!-- /tab-exam -->
+
+</div><!-- /cc -->
+</div><!-- /wrap -->
+<script>
+function sw(id){
+  document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+  document.querySelectorAll(".tab-pane").forEach(p=>p.classList.remove("active"));
+  document.getElementById("tab-"+id).classList.add("active");
+  document.querySelectorAll(".tab-btn").forEach(b=>{
+    if(b.getAttribute("onclick")&&b.getAttribute("onclick").includes("\'"+id+"\'")){b.classList.add("active");}
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+</script>
+</body>
+</html>
